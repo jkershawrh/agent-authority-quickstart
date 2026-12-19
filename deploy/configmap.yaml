@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agent-authority-config
+data:
+  authority.yaml: |
+    mode: HITL_HIGH_TIER
+    hitl_from_tier: T3
+    tiers:
+      - {name: T0, ceiling: 0, threshold: 0}
+      - {name: T1, ceiling: 25, threshold: 3}
+      - {name: T2, ceiling: 50, threshold: 10}
+      - {name: T3, ceiling: 100, threshold: 25}
+      - {name: T4, ceiling: 1000, threshold: 50}
