@@ -88,6 +88,23 @@ def test_authority_endpoint_reports_state(server):
     assert {"agent_id", "tier", "ceiling", "verified_outcomes"} <= set(body)
 
 
+def test_ratify_does_not_require_action_id(server):
+    # regression: the live run on 2026-12-19 caught the shared field
+    # validation demanding action_id on /ratify, which uses only agent_id
+    # and the ratification token. Found live, fixed, pinned here.
+    mod, port, gate = server
+    mod.GATE.mode = "HITL_HIGH_TIER"
+    agent = mod.GATE.agent("ratify-agent")
+    agent.tier = "T2"
+    agent.verified_outcomes = 25
+    decision = mod.GATE.record_outcome("ratify-agent", "act", verified=True)
+    assert decision.get("pending_ratification") == "T3"
+    status, body = post(port, "/api/v1/ratify", {"agent_id": "ratify-agent",
+                                                 "token": "human-1"})
+    assert status == 200 and body["ratified"] is True
+    mod.GATE.mode = "FULL_AUTO"
+
+
 def test_bad_input_is_rejected(server):
     mod, port, gate = server
     status, _ = post(port, "/api/v1/actions", {"agent_id": "x", "cost": "big"})

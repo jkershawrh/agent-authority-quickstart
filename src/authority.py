@@ -211,11 +211,11 @@ class Handler(BaseHTTPRequestHandler):
         if body is None:
             self._respond(400, {"error": "body is not a JSON object"})
             return
-        for field in ("agent_id", "action_id"):
-            if not isinstance(body.get(field), str):
-                self._respond(400, {"error": f"{field} is required"})
-                return
         if path == "/api/v1/actions":
+            for field in ("agent_id", "action_id"):
+                if not isinstance(body.get(field), str):
+                    self._respond(400, {"error": f"{field} is required"})
+                    return
             cost = body.get("cost")
             if not isinstance(cost, int) or cost < 0:
                 self._respond(400, {"error": "cost must be a non-negative integer"})
@@ -224,11 +224,18 @@ class Handler(BaseHTTPRequestHandler):
             self._respond(200 if decision["allowed"] else 403, decision)
             return
         if path == "/api/v1/outcomes":
+            for field in ("agent_id", "action_id"):
+                if not isinstance(body.get(field), str):
+                    self._respond(400, {"error": f"{field} is required"})
+                    return
             decision = GATE.record_outcome(body["agent_id"], body["action_id"],
                                            bool(body.get("verified")))
             self._respond(200, decision)
             return
         if path == "/api/v1/ratify":
+            if not isinstance(body.get("agent_id"), str):
+                self._respond(400, {"error": "agent_id is required"})
+                return
             decision = GATE.ratify(body["agent_id"], body.get("token", ""))
             self._respond(200 if decision.get("ratified") else 409, decision)
             return
