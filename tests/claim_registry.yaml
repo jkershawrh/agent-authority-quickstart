@@ -1,0 +1,45 @@
+# Claim registry — public claims this repo may make, and their evidence.
+
+claims:
+  - claim: >
+      The gate refuses any action whose cost exceeds the agent's earned
+      ceiling, and every decision is journaled with the authority snapshot
+      that produced it.
+    evidence: tests/unit/test_authority.py
+    state: verified
+
+  - claim: >
+      Demotion on an unverified outcome is immediate in every operating mode,
+      resets the verified-outcome record, and never requires a human — while
+      high-tier promotion does.
+    evidence: tests/unit/test_authority.py
+    state: verified
+
+  - claim: >
+      One full agent lifecycle works over HTTP: probation refusal, earning a
+      tier, the ceiling unlocking and locking again after revocation.
+    evidence: tests/integration/test_lifecycle.py
+    state: verified
+
+  - claim: >
+      Journaled refusals survive tampering with live agent state.
+    evidence: tests/unit/test_authority.py
+    state: verified
+
+  - claim: >
+      Tiered authority improves agent outcomes (fewer bad autonomous actions,
+      better recovery).
+    evidence: null
+    state: unverified
+    note: >
+      The source earned-authority-kit records its own roadmap as AMBER for
+      business value; do not quote this as a benefit until an evaluation
+      with a human baseline exists.
+
+  - claim: >
+      Consequence costs map cleanly onto real operational actions.
+    evidence: null
+    state: unverified
+    note: >
+      The cost model is an integer scale by design; validating a mapping
+      from real incident severities to costs needs a domain exercise.

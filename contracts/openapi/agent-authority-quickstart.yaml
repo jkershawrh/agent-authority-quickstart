@@ -1,0 +1,82 @@
+openapi: 3.0.3
+info:
+  title: Agent Authority Gate
+  version: 1.0.0
+  description: >
+    Authority for autonomous agents, earned by verified outcomes and enforced
+    by arithmetic: each action carries an integer consequence cost, each tier
+    a ceiling, and the gate refuses anything above what the agent earned.
+    Demotion on an unverified outcome is immediate in every operating mode.
+paths:
+  /api/v1/authority/{agent_id}:
+    get:
+      summary: Current authority for an agent
+      parameters:
+        - in: path
+          name: agent_id
+          required: true
+          schema: {type: string}
+      responses:
+        "200":
+          description: Tier, ceiling, verified-outcome count, pending ratification
+  /api/v1/actions:
+    post:
+      summary: Ask the gate to authorize an action
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [agent_id, action_id, cost]
+              properties:
+                agent_id: {type: string}
+                action_id: {type: string}
+                cost:
+                  type: integer
+                  minimum: 0
+                  description: Consequence cost; the agent's ceiling is the whole policy.
+      responses:
+        "200":
+          description: Allowed; the response carries the authority snapshot.
+        "403":
+          description: >
+            Refused — the action's cost exceeds the agent's earned ceiling.
+            The refusal is journaled with the same snapshot.
+        "400":
+          description: Malformed body.
+  /api/v1/outcomes:
+    post:
+      summary: Record an outcome for an action
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [agent_id, action_id, verified]
+              properties:
+                agent_id: {type: string}
+                action_id: {type: string}
+                verified:
+                  type: boolean
+                  description: >
+                    Falsity is trusted as much as truth here: verified=false
+                    demotes immediately, in every mode.
+      responses:
+        "200":
+          description: Promotion/demotion decision.
+  /api/v1/ratify:
+    post:
+      summary: Human ratification of a pending high-tier promotion
+      responses:
+        "200":
+          description: Ratified; the tier changes now.
+        "409":
+          description: No pending promotion for this agent.
+  /healthz:
+    get:
+      summary: Liveness and configured tiers
+      responses:
+        "200":
+          description: OK

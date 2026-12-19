@@ -1,0 +1,38 @@
+stages:
+  - stage: stage_0_contracts
+    description: The OpenAPI contract is loadable and declares the 403 refusal shape
+    evidence:
+      - tests/contracts/test_openapi_compliance.py
+    state: green
+
+  - stage: stage_2_unit
+    description: >
+      The three behaviors and the safety asymmetry: refusal arithmetic,
+      threshold promotion, HITL ratification, immediate demotion, journal
+      integrity against state tampering.
+    evidence:
+      - tests/unit/test_authority.py
+    state: green
+
+  - stage: stage_3_integration
+    description: >
+      One full lifecycle over HTTP: probation refusal, earning a tier, the
+      ceiling unlocking, revocation locking it again, bad input rejected.
+    evidence:
+      - tests/integration/test_lifecycle.py
+    state: green
+
+  - stage: stage_5_publication
+    description: README documents the env contract, states limits, and carries no credentials
+    evidence:
+      - tests/publication/test_readme.py
+    state: green
+
+  - stage: stage_4_benchmarks
+    description: >
+      Empty until a baseline exists: the gate's decision latency under load
+      and the journal's write throughput are the metrics that matter before
+      any production claim.
+    evidence:
+      - tests/benchmark_rubric.yaml
+    state: red
