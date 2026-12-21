@@ -1,0 +1,45 @@
+replicaCount: 1
+
+image:
+  repository: agent-authority-gate
+  tag: latest
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 8080
+
+authority:
+  # Mounted as ConfigMap authority.yaml — five tiers, ceilings, thresholds, HITL mode
+  config: |
+    mode: HITL_HIGH_TIER
+    hitl_from_tier: T3
+    tiers:
+      - name: T0
+        ceiling: 0
+        threshold: 0
+      - name: T1
+        ceiling: 25
+        threshold: 3
+      - name: T2
+        ceiling: 50
+        threshold: 10
+      - name: T3
+        ceiling: 100
+        threshold: 25
+      - name: T4
+        ceiling: 1000
+        threshold: 50
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 128Mi
+  limits:
+    cpu: 1000m
+    memory: 256Mi
+
+route:
+  enabled: true
+  tls:
+    termination: edge

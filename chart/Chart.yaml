@@ -1,0 +1,9 @@
+apiVersion: v2
+name: agent-authority-gate
+description: Tiered authority gate for agent actions on Red Hat OpenShift — T0 probation to T3 autonomous with HITL
+type: application
+version: 0.1.0
+appVersion: "0.1.0"
+maintainers:
+  - name: praxis-lab factory
+keywords: [agent-authority, hitl, tiered-authority, openshift, quickstart]
