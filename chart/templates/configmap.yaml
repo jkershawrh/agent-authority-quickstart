@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: {{ include "authority.fullname" . }}
+data:
+  authority.yaml: |-
+{{ .Values.authority.config | nindent 4 }}

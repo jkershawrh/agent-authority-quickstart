@@ -1,0 +1,14 @@
+{{- if .Values.route.enabled }}
+apiVersion: route.openshift.io/v1
+kind: Route
+metadata:
+  name: {{ include "authority.fullname" . }}
+spec:
+  to:
+    kind: Service
+    name: {{ include "authority.fullname" . }}
+  port:
+    targetPort: web
+  tls:
+    termination: {{ .Values.route.tls.termination }}
+{{- end }}
