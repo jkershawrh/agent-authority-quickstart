@@ -1,4 +1,5 @@
 # Let Agents Earn Authority
+> ✅ Published on [docs.redhat.com/learn/ai-quickstarts](https://www.docs.redhat.com/learn/ai-quickstarts) — part of the **Red Hat AI Quickstart** catalog. Source: `rhpds/showroom` via `ai-quickstart-pub`.
 
 Deploy a tiered gate on Red Hat OpenShift that lets agents earn higher-cost actions via verified outcomes — with HITL for high tiers.
 
@@ -279,4 +280,3 @@ Values are never baked into the image; see [Validating the deployment](#validati
 * **Maintenance plan:** Owned by the praxis-lab factory contributors under `jkershawrh/praxis-lab`'s maintainers. The chart's `appVersion` tracks the gate image; policy compatibility is validated per `docs/ARCHITECTURE.md`. Issues and PRs welcome; releases follow `CHANGELOG.md` when present.
 
 > **Status:** `work-in-progress` — not yet submitted to the AI Quickstart Catalog. See `docs/ATTRIBUTION.md` for contributor attributions; `docs/images/architecture.svg` is mermaid-rendered from `docs/ARCHITECTURE.md`.
-
